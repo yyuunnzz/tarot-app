@@ -768,14 +768,15 @@ if st.button("🌟 开启阿卡西记录 · 接收神圣指引", type="primary")
     # 仪式信息
     st.markdown('<div class="divider"></div>', unsafe_allow_html=True)
     
-    ritual_html = f"""
+    # 使用单引号包裹HTML，避免引号冲突
+    ritual_html = f'''
     <div style="text-align: center; color: #b8b8d1; margin-bottom: 25px;">
         <p style="font-size: 1.1em;">🕯️ <strong>占卜时刻</strong>：{datetime.now().strftime('%Y年%m月%d日 %H:%M:%S')}</p>
         <p style="font-size: 1.2em; color: #ffd700; margin: 10px 0;">🙏 <strong>求问者意念</strong>：「{question}」</p>
         <p style="font-size: 0.95em;">🔮 <strong>启用牌阵</strong>：{spread} | 🎯 <strong>解读维度</strong>：{question_type}</p>
         <p style="font-size: 0.85em; color: #888; margin-top: 10px;">{selected_spread['description']}</p>
     </div>
-    """
+    '''
     st.markdown(ritual_html, unsafe_allow_html=True)
     
     # 抽牌
@@ -796,7 +797,8 @@ if st.button("🌟 开启阿卡西记录 · 接收神圣指引", type="primary")
         color = "#ff6b6b" if is_reversed else "#90EE90"
         
         with col:
-            card_html = f"""
+            # 使用单引号包裹HTML
+            card_html = f'''
                 <div class="card-container">
                     <div class="card-header">
                         <span class="card-icon">{card['icon']}</span>
@@ -805,19 +807,19 @@ if st.button("🌟 开启阿卡西记录 · 接收神圣指引", type="primary")
                             <p style="margin:0; color:#aaa; font-size:0.85em;">{position}</p>
                         </div>
                     </div>
-            """
+            '''
             
             if show_details:
-                card_html += f"""
+                card_html += f'''
                     <div class="meta-row">
                         <span class="meta-tag">🪐 {card['planet']}</span>
                         <span class="meta-tag">{card['element']}</span>
                         <span class="meta-tag">🔤 {card['hebrew']}</span>
                     </div>
                     <p style="color:#888; font-size:0.85em; margin:5px 0;">✨ {card['keywords']}</p>
-                """
+                '''
             
-            card_html += f"""
+            card_html += f'''
                     <div class="meaning-box {'reversed' if is_reversed else 'upright'}">
                         <p style="margin:0 0 8px 0; color:{color}; font-weight:bold; font-size:0.95em;">
                             {position_label}
@@ -825,7 +827,7 @@ if st.button("🌟 开启阿卡西记录 · 接收神圣指引", type="primary")
                         <p style="margin:0; line-height:1.7; font-size:0.95em;">{meaning}</p>
                     </div>
                 </div>
-            """
+            '''
             
             st.markdown(card_html, unsafe_allow_html=True)
     
@@ -844,8 +846,8 @@ if st.button("🌟 开启阿卡西记录 · 接收神圣指引", type="primary")
         "土": "🌍 物质与稳定：扎根现实，建立持久基础"
     }
     
-    # 生成个性化指引（修复：cards[-1][0] 获取牌名）
-    oracle_text = f"""
+    # 使用单引号包裹HTML，避免引号冲突
+    oracle_text = f'''
     <div class="oracle-box">
         <p style="font-size: 1.2em; color: #ffd700; margin-bottom: 20px;">
             ✨ 主导元素：{dominant} · {element_guide[dominant]}
@@ -866,11 +868,11 @@ if st.button("🌟 开启阿卡西记录 · 接收神圣指引", type="primary")
             </p>
         </div>
     </div>
-    """
+    '''
     
     st.markdown(oracle_text, unsafe_allow_html=True)
     
-    # 行动建议（修复：cards[1][0] 和 cards[-1][0] 获取牌名）
+    # 行动建议
     with st.expander("📋 具体行动建议"):
         st.write(f"""
         **即时行动（今天可以做）：**
