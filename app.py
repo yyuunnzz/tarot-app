@@ -801,7 +801,7 @@ if st.button("🌟 开启阿卡西记录 · 接收神圣指引", type="primary")
                     <div class="card-header">
                         <span class="card-icon">{card['icon']}</span>
                         <div>
-                            <p class="card-title">{card['name']} <span style="font-size:0.6em;">({card['number']})</span></p>
+                            <p class="card-title">{card_name} <span style="font-size:0.6em;">({card['number']})</span></p>
                             <p style="margin:0; color:#aaa; font-size:0.85em;">{position}</p>
                         </div>
                     </div>
@@ -844,7 +844,7 @@ if st.button("🌟 开启阿卡西记录 · 接收神圣指引", type="primary")
         "土": "🌍 物质与稳定：扎根现实，建立持久基础"
     }
     
-    # 生成个性化指引
+    # 生成个性化指引（修复：cards[-1][0] 获取牌名）
     oracle_text = f"""
     <div class="oracle-box">
         <p style="font-size: 1.2em; color: #ffd700; margin-bottom: 20px;">
@@ -853,7 +853,7 @@ if st.button("🌟 开启阿卡西记录 · 接收神圣指引", type="primary")
         
         <div style="text-align: left; line-height: 2; font-size: 1.05em;">
             <p><strong>🎴 牌阵启示：</strong></p>
-            <p>亲爱的求问者，牌面显示你正处于<strong>{cards[-1][1]['name']}</strong>的能量周期。
+            <p>亲爱的求问者，牌面显示你正处于<strong>{cards[-1][0]}</strong>的能量周期。
             这是灵魂旅程中关于{cards[-1][1]['keywords'].split('|')[0].strip()}的重要阶段。</p>
             
             <p><strong>🌟 针对你的问题「{question}」：</strong></p>
@@ -870,7 +870,7 @@ if st.button("🌟 开启阿卡西记录 · 接收神圣指引", type="primary")
     
     st.markdown(oracle_text, unsafe_allow_html=True)
     
-    # 行动建议
+    # 行动建议（修复：cards[1][0] 和 cards[-1][0] 获取牌名）
     with st.expander("📋 具体行动建议"):
         st.write(f"""
         **即时行动（今天可以做）：**
@@ -878,10 +878,10 @@ if st.button("🌟 开启阿卡西记录 · 接收神圣指引", type="primary")
         - 观察今天遇到的{cards[0][1]['element']}元素相关事件（{"火：主动行动/热情的人" if cards[0][1]['element']=='火' else "水：情绪流动/梦境" if cards[0][1]['element']=='水' else "风：沟通/新信息" if cards[0][1]['element']=='风' else "土：身体感受/物质细节"}）
         
         **短期调整（本周）：**
-        - 关注{cards[1][1]['name'] if len(cards)>1 else '内在'}的能量，避免其逆位状态（{cards[1][1]['keywords'].split('|')[1].strip() if len(cards)>1 else '极端'}）的极端表达
+        - 关注{cards[1][0] if len(cards)>1 else '内在'}的能量，避免其逆位状态（{cards[1][1]['keywords'].split('|')[1].strip() if len(cards)>1 else '极端'}）的极端表达
         
         **长期成长（本月）：**
-        - 整合{cards[-1][1]['name']}的课题，发展{cards[-1][1]['keywords'].split('|')[0].strip()}的品质
+        - 整合{cards[-1][0]}的课题，发展{cards[-1][1]['keywords'].split('|')[0].strip()}的品质
         """)
 
 # 页脚
